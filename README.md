@@ -1,10 +1,22 @@
-# draw-fyi · EdgeSketch Agent Skill
+# draw-fyi · EdgeSketch Agent Skills
 
 Turn an architecture brief into a private, editable diagram on [draw.fyi](https://draw.fyi/). Find a template, verify the component IDs and preview the layout before saving.
 
 [Read the skill](skills/draw-fyi/SKILL.md) · [MCP Portal](https://draw.fyi/mcp) · [REST API](https://draw.fyi/developers) · [Download ZIP](https://draw.fyi/skills/draw-fyi.zip)
 
-## Install
+## Cloudflare Architecture Review
+
+Review a redacted architecture description or diagram before deployment. Trace request paths, separate evidence from assumptions, and prioritize changes to origin protection, cache isolation, WAF rules, Workers, reliability and cost. This review requires no Cloudflare account or token. Connecting EdgeSketch is optional for drawing the proposed design.
+
+```sh
+npx skills add sycu8/draw-fyi-skill --skill cloudflare-architecture-review
+```
+
+> Review WAF → Workers → D1. A Worker caches private invoices by URL. Which checks should come before release?
+
+[Read the review skill](skills/cloudflare-architecture-review/SKILL.md) · [Installation guide](https://draw.fyi/skills#cloudflare-architecture-review) · [Review ZIP](https://draw.fyi/skills/cloudflare-architecture-review.zip)
+
+## Install the diagram skill
 
 Run this command in your project and select your agent.
 
@@ -33,6 +45,8 @@ Keep tokens out of chat, commits, prompts and screenshots. Revoke unused tokens 
 The skill uses the EdgeSketch catalog, validation, layout, preview and private creation tools. It cannot edit existing files, publish diagrams or provision infrastructure. Preview calls and save attempts share the library's quota.
 
 ## Hướng dẫn tiếng Việt
+
+[Xem hướng dẫn theo từng agent](https://draw.fyi/vi/skills). Để rà soát kiến trúc Cloudflare, chọn `cloudflare-architecture-review` và cung cấp mô tả đã ẩn dữ liệu nhạy cảm. Skill này không thay đổi cấu hình. Để tạo sơ đồ, chọn `draw-fyi`.
 
 Chạy lệnh cài đặt ở trên, chọn agent rồi mở [MCP Portal tiếng Việt](https://draw.fyi/mcp?lang=vi). Tạo token riêng cho agent và kết nối MCP qua `https://draw.fyi/mcp`. Chỉ bật quyền tạo sơ đồ riêng khi cần lưu.
 
